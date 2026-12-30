@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/priceradar
+    username: priceradar
+    password: ${POSTGRES_PASSWORD:local-only-not-a-secret}
+server:
+  address: 127.0.0.1
+management:
+  server:
+    address: 127.0.0.1
+priceradar:
+  public-base-url: http://localhost:8080

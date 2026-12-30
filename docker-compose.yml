@@ -1,0 +1,37 @@
+# Local development only. Ports bind to loopback.
+services:
+  postgres:
+    image: postgres:16.16-alpine3.25
+    environment:
+      POSTGRES_DB: priceradar
+      POSTGRES_USER: priceradar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-not-a-secret}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "priceradar", "-d", "priceradar"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7.2.17-alpine3.22
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-local-only-not-a-secret}
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-local-only-not-a-secret}", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mailpit:
+    image: axllent/mailpit:v1.30.5
+    profiles: ["mail"]
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:

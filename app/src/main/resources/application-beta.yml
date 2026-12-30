@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_APP_USER}
+    password: ${DB_APP_PASSWORD}
+priceradar:
+  public-base-url: ${PRICERADAR_PUBLIC_BASE_URL:}
