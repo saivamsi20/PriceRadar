@@ -61,7 +61,7 @@ Source keys: **BOM** = [spring-boot-dependencies 4.1.4](https://raw.githubuserco
 ## Open questions
 - None for versions; see `00-preflight.md` §6.
 
-## DEV-01 pins (2026-12-29; not yet built)
+## DEV-01 pins (Built successfully on Windows with JDK 25.0.5.1 on 2026-12-30.)
 
 | Component | Pin | Where verified |
 |---|---|---|
